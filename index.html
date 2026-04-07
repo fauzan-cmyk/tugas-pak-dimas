@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore | Katalog Produk Masa Depan</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASE --- */
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: var(--dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: radial-gradient(circle at top right, #dbeafe, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s 0.2s forwards;
+        }
+
+        .btn-main {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s 0.4s forwards;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* --- PRODUCT SECTION --- */
+        .products {
+            padding: 100px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #e2e8f0;
+            opacity: 0; /* Untuk animasi reveal */
+            transform: translateY(40px);
+        }
+
+        .product-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            background: #f1f5f9;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: var(--light);
+            color: var(--dark);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* --- CART SIDEBAR --- */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 2001;
+            padding: 30px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-overlay.open { visibility: visible; opacity: 1; }
+        .cart-sidebar.open { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 8% 30px;
+            text-align: center;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">OJANSTORE</div>
+        <ul class="nav-links">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#katalog">Katalog</a></li>
+            <li><a href="#">Promo</a></li>
+        </ul>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span> Item
+        </button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Upgrade Hidupmu dengan Teknologi.</h1>
+            <p>Koleksi gadget terbaik tahun 2026 dengan jaminan garansi resmi dan pengiriman super cepat.</p>
+            <a href="#katalog" class="btn-main">Lihat Katalog</a>
+        </div>
+    </section>
+
+    <section class="products" id="katalog">
+        <div class="section-header">
+            <h2>Produk Terlaris</h2>
+            <p>Pilihan terbaik bagi pecinta performa dan estetika.</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop" alt="Headphone">
+                </div>
+                <span class="category">Audio</span>
+                <h3>Premium Wireless Headphone</h3>
+                <span class="price">Rp 3.200.000</span>
+                <button class="add-btn" onclick="addToCart('Wireless Headphone', 3200000)">Tambah Ke Keranjang</button>
+            </div>
+
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop" alt="Smartwatch">
+                </div>
+                <span class="category">Wearable</span>
+                <h3>Smartwatch Series X</h3>
+                <span class="price">Rp 2.150.000</span>
+                <button class="add-btn" onclick="addToCart('Smartwatch Series X', 2150000)">Tambah Ke Keranjang</button>
+            </div>
+
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1491933382434-500287f9b54b?q=80&w=600&auto=format&fit=crop" alt="Smartphone">
+                </div>
+                <span class="category">Smartphone</span>
+                <h3>Phonex Pro Ultra</h3>
+                <span class="price">Rp 12.999.000</span>
+                <button class="add-btn" onclick="addToCart('Phonex Pro Ultra', 12999000)">Tambah Ke Keranjang</button>
+            </div>
+
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=600&auto=format&fit=crop" alt="Laptop">
+                </div>
+                <span class="category">Laptop</span>
+                <h3>UltraBook Air 13</h3>
+                <span class="price">Rp 15.500.000</span>
+                <button class="add-btn" onclick="addToCart('UltraBook Air 13', 15500000)">Tambah Ke Keranjang</button>
+            </div>
+
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?q=80&w=600&auto=format&fit=crop" alt="Watch">
+                </div>
+                <span class="category">Classic</span>
+                <h3>Leather Edition Watch</h3>
+                <span class="price">Rp 1.200.000</span>
+                <button class="add-btn" onclick="addToCart('Leather Edition Watch', 1200000)">Tambah Ke Keranjang</button>
+            </div>
+          </div>
+    </section>
+
+    <div class="cart-overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="sidebar">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-list" style="flex: 1; overflow-y: auto;">
+            <p style="color: #64748b; text-align: center; margin-top: 50px;">Keranjang Anda masih kosong.</p>
+        </div>
+        <div style="padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <h3 id="total-price" style="margin-bottom: 20px;">Total: Rp 0</h3>
+            <button class="btn-main" style="width: 100%; border: none; cursor: pointer;">Checkout Sekarang</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ojanstore International. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 1. ANIMASI REVEAL SAAT SCROLL
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // 2. LOGIKA KERANJANG
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateUI();
+            
+            // Animasi feedback tombol
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "✓ Ditambahkan";
+            btn.style.background = "#22c55e";
+            btn.style.color = "white";
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "";
+                btn.style.color = "";
+            }, 1000);
+        }
+
+        function updateUI() {
+            // Update Counter
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            // Update List
+            const list = document.getElementById('cart-list');
+            if(cart.length === 0) {
+                list.innerHTML = `<p style="color: #64748b; text-align: center; margin-top: 50px;">Keranjang Anda masih kosong.</p>`;
+            } else {
+                list.innerHTML = cart.map((item, index) => `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; background: #f8fafc; padding: 10px; border-radius: 8px;">
+                        <span>${item.name}</span>
+                        <span style="font-weight: bold;">Rp ${item.price.toLocaleString()}</span>
+                    </div>
+                `).join('');
+            }
+            
+            // Update Total
+            document.getElementById('total-price').innerText = `Total: Rp ${total.toLocaleString()}`;
+        }
+    </script>
+</body>
+</html>
